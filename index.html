@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Pakhi 💗</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  display:flex;align-items:center;justify-content:center;
+  font-family:Georgia,"Times New Roman",serif;color:#71364f;
+  background:
+    radial-gradient(circle at 12% 15%,rgba(255,255,255,.95),transparent 20%),
+    radial-gradient(circle at 88% 85%,rgba(255,170,205,.55),transparent 30%),
+    linear-gradient(135deg,#fff7fb,#ffd9e8 50%,#fff1f7);
+}
+body:before{
+  content:"";position:fixed;inset:-30%;
+  background-image:radial-gradient(rgba(255,255,255,.7) 1.5px,transparent 1.5px);
+  background-size:38px 38px;opacity:.65;
+  animation:stars 18s linear infinite;
+}
+.glow{position:fixed;width:240px;height:240px;border-radius:50%;filter:blur(55px);opacity:.35;animation:pulse 6s ease-in-out infinite}
+.g1{background:#ff9fc4;left:-80px;top:-70px}.g2{background:#dcb0ff;right:-90px;bottom:-80px;animation-delay:2s}
+.card{
+ position:relative;width:min(88vw,430px);padding:48px 28px 40px;text-align:center;
+ border-radius:34px;background:rgba(255,255,255,.52);
+ border:1px solid rgba(255,255,255,.9);
+ box-shadow:0 25px 80px rgba(120,50,85,.18),inset 0 1px 0 rgba(255,255,255,.85);
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+ animation:enter 1.2s ease both;
+}
+.top{font:600 11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;opacity:.5}
+.heart{font-size:48px;margin:14px 0;animation:float 2.7s ease-in-out infinite}
+h1{font-size:32px;margin:0 0 20px}
+p{font-size:20px;line-height:1.7;margin:0}
+.line{display:block;opacity:0;animation:up .8s ease forwards}
+.line:nth-child(2){animation-delay:.3s}
+.line:nth-child(3){animation-delay:.6s}
+.footer{margin-top:27px;font:13px Arial,sans-serif;letter-spacing:1px;opacity:.5}
+.floating{position:fixed;opacity:0;animation:rise 8s linear infinite;pointer-events:none}
+@keyframes enter{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-7px) scale(1.04)}}
+@keyframes stars{to{transform:translate(38px,38px)}}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.5}}
+@keyframes rise{0%{opacity:0;transform:translateY(105vh) rotate(0)}15%{opacity:.55}100%{opacity:0;transform:translateY(-15vh) rotate(25deg)}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<div class="card">
+  <div class="top">a little secret for you</div>
+  <div class="heart">💗</div>
+  <h1>I love you, Pakhi.</h1>
+  <p>
+    <span class="line">You’d be in trouble if you were here right now… 😌</span>
+    <span class="line">So maybe it’s better that you’re not. ♡</span>
+    <span class="line">But still… I love you. ✨</span>
+  </p>
+  <div class="footer">made just for you ♡</div>
+</div>
+<script>
+const symbols=["♡","♥","✦","⋆","♡"];
+setInterval(()=>{
+ const e=document.createElement("div");
+ e.className="floating";
+ e.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ e.style.left=Math.random()*100+"%";
+ e.style.fontSize=(14+Math.random()*16)+"px";
+ e.style.animationDuration=(6+Math.random()*5)+"s";
+ document.body.appendChild(e);
+ setTimeout(()=>e.remove(),11000);
+},650);
+</script>
+</body>
+</html>
